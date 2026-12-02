@@ -51,6 +51,11 @@ export default function AboutSection() {
           Whether it&apos;s a ROS2 navigation stack, a computer vision pipeline, or a React dashboard, I design and develop with a focus on accuracy, performance, and reliability.
         </motion.p>
       </div>
+      <style>{`
+        @media(max-width:640px){
+          #about p:not(:first-child){line-height:1.25!important;}
+        }
+      `}</style>
     </section>
   );
 }

@@ -105,6 +105,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.9, ease }}
+          className="hero-tagline-row"
           style={{ display: "flex", alignItems: "center", gap: 32, flexWrap: "wrap" }}
         >
           <p style={{ fontFamily: "var(--font-body, sans-serif)", fontSize: 15, color: "rgba(255,255,255,0.35)", lineHeight: 1.75, maxWidth: 400, margin: 0 }}>
@@ -166,6 +167,12 @@ export default function Hero() {
         </motion.div>
       </div>
 
+      <style>{`
+        @media(max-width:480px){
+          .hero-tagline-row{flex-direction:column!important;align-items:flex-start!important;gap:20px!important;}
+          .hero-tagline-row p{max-width:100%!important;}
+        }
+      `}</style>
       {/* Marquee */}
       <motion.div
         initial={{ opacity: 0 }}

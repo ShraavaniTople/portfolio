@@ -71,7 +71,7 @@ export default function Skills() {
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <span style={{
                   fontFamily: "var(--font-mono, monospace)",
-                  fontSize: 9, color: "rgba(0,180,216,0.35)",
+                  fontSize: 9, color: "rgba(249,112,102,0.35)",
                   letterSpacing: "0.1em",
                 }}>{g.id}</span>
                 <p style={{
@@ -101,7 +101,7 @@ export default function Skills() {
                       transition: "color 0.15s, border-color 0.15s",
                       cursor: "default",
                     }}
-                    whileHover={{ color: "#F0EEFF", borderColor: "rgba(0,180,216,0.25)" } as never}
+                    whileHover={{ color: "#F0EEFF", borderColor: "rgba(249,112,102,0.25)" } as never}
                   >
                     {item}
                   </motion.span>

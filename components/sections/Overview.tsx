@@ -151,6 +151,7 @@ export default function Overview() {
         @media(max-width:640px){
           .overview-grid{grid-template-columns:1fr!important;}
           .overview-grid > :last-child{grid-column:span 1;}
+          .overview-grid > div{padding:24px!important;}
         }
       `}</style>
     </section>

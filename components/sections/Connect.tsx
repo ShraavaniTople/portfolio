@@ -94,6 +94,11 @@ export default function Connect() {
           Shraavani Tople · 2026
         </motion.p>
       </div>
+      <style>{`
+        @media(max-width:480px){
+          #connect a[href^="mailto"]{font-size:12px!important;padding:12px 18px!important;word-break:break-all;}
+        }
+      `}</style>
     </section>
   );
 }

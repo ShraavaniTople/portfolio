@@ -229,10 +229,10 @@ export default function Projects() {
               >
                 <div>
                   <span style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "rgba(255,255,255,0.65)", fontWeight: 500 }}>{p.name}</span>
-                  <span style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "#3a3a3a", marginLeft: 12 }}>{p.desc}</span>
+                  <span className="arc-desc" style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "#3a3a3a", marginLeft: 12 }}>{p.desc}</span>
                 </div>
-                <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#3a3a3a", letterSpacing: "0.08em" }}>{p.cat}</span>
-                <div style={{ display: "flex", gap: 12, justifyContent: "flex-end" }}>
+                <span className="arc-cat" style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#3a3a3a", letterSpacing: "0.08em" }}>{p.cat}</span>
+                <div className="arc-links" style={{ display: "flex", gap: 12, justifyContent: "flex-end" }}>
                   {p.github && (
                     <a href={p.github} target="_blank" rel="noopener noreferrer"
                       style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#3a3a3a", textDecoration: "none", transition: "color 0.15s" }}
@@ -273,11 +273,13 @@ export default function Projects() {
       <style>{`
         @media(max-width:900px){
           .proj-grid{grid-template-columns:repeat(2,1fr)!important;}
-          .small-proj-grid{grid-template-columns:repeat(2,1fr)!important;}
         }
         @media(max-width:480px){
           .proj-grid{grid-template-columns:1fr!important;}
-          .small-proj-grid{grid-template-columns:1fr!important;}
+          .archive-row{grid-template-columns:1fr!important;gap:4px!important;padding:12px 0!important;}
+          .arc-desc{display:none!important;}
+          .arc-cat{font-size:9px!important;}
+          .arc-links{justify-content:flex-start!important;}
         }
       `}</style>
     </section>
