@@ -94,10 +94,9 @@ function ProjectCard({ p, index, inView }: { p: typeof featured[0]; index: numbe
       onMouseLeave={() => setHovered(false)}
     >
       {/* Card */}
-      <div style={{
+      <div className="proj-card-square" style={{
         position: "relative",
         width: "100%",
-        paddingBottom: "100%",
         overflow: "hidden",
         borderRadius: 4,
         marginBottom: 14,
@@ -117,27 +116,25 @@ function ProjectCard({ p, index, inView }: { p: typeof featured[0]; index: numbe
         }}>{p.num}</span>
 
         {/* Default state: cat + name */}
-        <div style={{
+        <div className={`card-default${hovered ? " card-hidden" : ""}`} style={{
           position: "absolute", inset: 0, zIndex: 2,
           display: "flex", flexDirection: "column",
           justifyContent: "flex-end", padding: 22,
-          transition: "opacity 0.2s",
-          opacity: hovered ? 0 : 1,
         }}>
           <p style={{ fontFamily: "var(--font-mono)", fontSize: 9, color: "#555", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>{p.cat}</p>
           <h3 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(18px,2.2vw,26px)", fontWeight: 700, letterSpacing: "-0.025em", color: "rgba(255,255,255,0.82)", lineHeight: 1.1, margin: 0 }}>{p.name}</h3>
         </div>
 
         {/* Hover state: description + links */}
-        <div style={{
+        <div className={`card-hover${hovered ? " card-shown" : ""}`} style={{
           position: "absolute", inset: 0, zIndex: 3,
           background: "#1f1f1f",
           display: "flex", flexDirection: "column",
           justifyContent: "flex-end", padding: 22,
-          transition: "opacity 0.2s",
-          opacity: hovered ? 1 : 0,
         }}>
-          <p style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "rgba(255,255,255,0.5)", lineHeight: 1.7, marginBottom: 18 }}>{p.hook}</p>
+          <p style={{ fontFamily: "var(--font-mono)", fontSize: 9, color: "#555", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>{p.cat}</p>
+          <h3 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(18px,2.2vw,26px)", fontWeight: 700, letterSpacing: "-0.025em", color: "rgba(255,255,255,0.82)", lineHeight: 1.1, margin: 0, marginBottom: 12 }}>{p.name}</h3>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "rgba(255,255,255,0.4)", lineHeight: 1.7, marginBottom: 14 }}>{p.hook}</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
             {p.github && (
               <a href={p.github} target="_blank" rel="noopener noreferrer"
@@ -271,8 +268,19 @@ export default function Projects() {
       </div>
 
       <style>{`
+        .proj-card-square{aspect-ratio:1/1;}
+        .card-default{opacity:1;transition:opacity 0.2s;}
+        .card-default.card-hidden{opacity:0;}
+        .card-hover{opacity:0;transition:opacity 0.2s;}
+        .card-hover.card-shown{opacity:1;}
+
         @media(max-width:900px){
           .proj-grid{grid-template-columns:repeat(2,1fr)!important;}
+        }
+        @media(max-width:640px){
+          .proj-card-square{aspect-ratio:unset;height:200px;}
+          .card-default,.card-default.card-hidden{opacity:0;}
+          .card-hover,.card-hover.card-shown{opacity:1;}
         }
         @media(max-width:480px){
           .proj-grid{grid-template-columns:1fr!important;}
