@@ -3,10 +3,10 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
 const photoSlots = [
-  { photo: "/photos/shraavani-speaking.jpg", role: "Speaker", event: "Women in Tech Mumbai", desc: "On stage on AI and community building." },
-  { photo: "/photos/shraavani-workshop.jpg", role: "Workshop Lead", event: "Faculty Training Session", desc: "AI and design thinking at Atlas SkillTech University." },
-  { photo: "/photos/shraavani-hackathon.jpg", role: "Organizer", event: "ETHMumbai Hackathon", desc: "India's large-scale Ethereum developer conference." },
-  { photo: "/photos/shraavani-mentor.jpg", role: "Mentor", event: "Python Bootcamp", desc: "Student developers at Symbiosis International University." },
+  { role: "Speaker", event: "Women in Tech Mumbai", desc: "On stage on AI and community building." },
+  { role: "Workshop Lead", event: "Faculty Training Session", desc: "AI and design thinking at Atlas SkillTech University." },
+  { role: "Organizer", event: "ETHMumbai Hackathon", desc: "India's large-scale Ethereum developer conference." },
+  { role: "Mentor", event: "Python Bootcamp", desc: "Student developers at Symbiosis International University." },
 ];
 
 const roles = [
@@ -54,27 +54,46 @@ export default function Community() {
               initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: 0.14 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              style={{ borderRadius: 10, overflow: "hidden", position: "relative", background: "#0E0E0E" }}
+              style={{
+                borderRadius: 10, overflow: "hidden", position: "relative",
+                background: "#0E0E0E", height: 220,
+                border: "1px solid rgba(255,255,255,0.05)",
+                display: "flex", flexDirection: "column",
+                justifyContent: "space-between", padding: "20px 20px 18px",
+              }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={item.photo}
-                alt={item.event}
-                style={{ width: "100%", height: 220, objectFit: "cover", objectPosition: "top", display: "block" }}
-                className="comm-img"
-                onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
-              />
-              <div style={{
-                position: "absolute", bottom: 0, left: 0, right: 0,
-                padding: "20px 16px",
-                background: "linear-gradient(to top,rgba(8,8,8,0.92),transparent)",
-              }}>
-                <p style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 9, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#f97066", marginBottom: 4 }}>
-                  {item.role}
-                </p>
-                <p style={{ fontFamily: "var(--font-body, sans-serif)", fontSize: 13, fontWeight: 700, color: "#F0EEFF", lineHeight: 1.3 }}>
-                  {item.event}
-                </p>
+              {/* Large watermark number */}
+              <span style={{
+                position: "absolute", right: 10, bottom: -20, zIndex: 0,
+                fontFamily: "var(--font-display)", fontWeight: 700,
+                fontSize: 140, lineHeight: 1, letterSpacing: "-0.04em",
+                color: "rgba(255,255,255,0.025)",
+                userSelect: "none", pointerEvents: "none",
+              }}>{String(i + 1).padStart(2, "0")}</span>
+
+              {/* Role badge */}
+              <span style={{
+                display: "inline-block", zIndex: 1,
+                fontFamily: "var(--font-mono, monospace)",
+                fontSize: 9, fontWeight: 700,
+                letterSpacing: "0.12em", textTransform: "uppercase",
+                color: "#f97066",
+                border: "1px solid rgba(249,112,102,0.2)",
+                borderRadius: 3, padding: "3px 8px",
+                alignSelf: "flex-start",
+              }}>{item.role}</span>
+
+              {/* Event name + desc */}
+              <div style={{ zIndex: 1 }}>
+                <p style={{
+                  fontFamily: "var(--font-display, sans-serif)",
+                  fontSize: 16, fontWeight: 700,
+                  color: "#F0EEFF", lineHeight: 1.25, marginBottom: 7,
+                }}>{item.event}</p>
+                <p style={{
+                  fontFamily: "var(--font-body, sans-serif)",
+                  fontSize: 11, color: "#333344", lineHeight: 1.55,
+                }}>{item.desc}</p>
               </div>
             </motion.div>
           ))}
@@ -106,8 +125,6 @@ export default function Community() {
         </div>
       </div>
       <style>{`
-        .comm-img{transition:transform 0.4s ease;}
-        .comm-img:hover{transform:scale(1.04);}
         @media(max-width:900px){
           .photo-grid{grid-template-columns:1fr 1fr!important;}
           .roles-grid{grid-template-columns:1fr 1fr!important;}
